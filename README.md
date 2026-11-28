@@ -1,5 +1,7 @@
 # Quotewise Agent Skill
 
+[![mcptry](https://mcptry.com/badge/io.github.quotewise/mcp)](https://mcptry.com/servers/io.github.quotewise/mcp)
+
 One Agent Skill for finding, checking and tracking quotations with [Quotewise](https://quotewise.io) MCP (or CLI when MCP is not in the session). It works with a person in the conversation and as an unattended bot.
 
 Web search often invents or misattributes quotes. Quotewise returns curated, source-attributed results (QuoteSightings) so the agent can cite what it actually found.
@@ -21,11 +23,24 @@ skills/quotewise/
   references/unattended.md    scheduled jobs, pipelines, platform bots
 ```
 
-Optional MCP setup (any MCP client):
+## Connect the MCP server
+
+The hosted server is `https://mcp.quotewise.io/` (streamable HTTP). No package to install.
+
+| Client | Install |
+| --- | --- |
+| Cursor | [Add to Cursor](https://cursor.com/install-mcp?name=quotewise&config=eyJ1cmwiOiJodHRwczovL21jcC5xdW90ZXdpc2UuaW8vIn0%3D) |
+| VS Code | [Add to VS Code](https://vscode.dev/redirect/mcp/install?name=quotewise&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.quotewise.io%2F%22%7D) |
+| claude.ai / Claude Desktop | [Add custom connector](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Quotewise&connectorUrl=https%3A%2F%2Fmcp.quotewise.io%2F) (the Free plan allows one) |
+| Claude Code | `claude mcp add --transport http quotewise https://mcp.quotewise.io/` |
+
+VS Code from the terminal:
 
 ```bash
-npx @quotewise/mcp setup
+code --add-mcp '{"name":"quotewise","type":"http","url":"https://mcp.quotewise.io/"}'
 ```
+
+Other clients: [quotewise.io/developers/mcp](https://quotewise.io/developers/mcp/).
 
 ## Claude Code / Cowork (one packaged install)
 
@@ -47,11 +62,7 @@ claude --plugin-url https://github.com/quotewise/skills/archive/refs/heads/<bran
 
 Reload with `/reload-plugins` if the install summary asks you to. Confirm the server with `/mcp`.
 
-You can also add the hosted server without the adapter:
-
-```bash
-claude mcp add --transport http quotewise https://mcp.quotewise.io/
-```
+To add only the hosted server without the adapter, see [Connect the MCP server](#connect-the-mcp-server).
 
 ### Claude Cowork
 
@@ -68,7 +79,7 @@ Listing at [https://platform.claude.com/plugins/submit](https://platform.claude.
 
 1. **Anonymous** — 25 free credits per IP (lifetime) and up to 20 calls a day, no signup. Results carry the quote, originator, year, and link, but no sources, dates, or citations.
 2. **OAuth** — preferred when the client offers it. Complete the client's login prompt (in Claude Code, `/mcp`).
-3. **`QUOTEWISE_API_KEY`** — fallback. Export it in the environment that launches the agent; never commit it. You can add `Authorization: Bearer ${QUOTEWISE_API_KEY}` to *your* MCP config, or run `npx @quotewise/mcp setup`.
+3. **`QUOTEWISE_API_KEY`** — fallback. Export it in the environment that launches the agent; never commit it. You can add `Authorization: Bearer ${QUOTEWISE_API_KEY}` to *your* MCP config.
 
 This repo's `.mcp.json` does not send an `Authorization` header, so anonymous access and OAuth keep working.
 
@@ -130,10 +141,8 @@ claude plugin eval . --runs 1 --mocks off --allow-tools mcp__plugin_quotewise_qu
 
 - [Quotewise](https://quotewise.io)
 - [MCP setup](https://quotewise.io/developers/mcp/)
-- [MCP tools](https://quotewise.io/developers/mcp/)
 - [Plans](https://quotewise.io/plans/)
 - [Hosted MCP](https://mcp.quotewise.io/)
-- [Setup package](https://github.com/quotewise/mcp)
 
 ---
 
