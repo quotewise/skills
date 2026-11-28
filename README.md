@@ -30,6 +30,8 @@ Use the quotewise skill. I'm writing a eulogy for my grandfather, a carpenter wh
 
 The chat apps take one file, [`quotewise.zip`](https://github.com/quotewise/skills/releases/latest/download/quotewise.zip). The coding agents take the `skills/quotewise/` folder. Use that download link, not GitHub's **Code > Download ZIP**: the skill's folder must be named `quotewise` with `SKILL.md` at its top, and GitHub's own zip nests it under `skills-main/skills/`.
 
+### Chat apps
+
 <details>
 <summary><b>Claude</b> (web and desktop apps)</summary>
 
@@ -126,6 +128,10 @@ Read the Bot's list. It must name `SKILL.md` and the files under `references/`, 
 Grok Bot does not complete OAuth sign-in. Without a header the connector works anonymously; for sources and collections, ask the Bot to send `Authorization: Bearer <your API key>` with it (create a key at [quotewise.io/developers](https://quotewise.io/developers/)).
 
 </details>
+
+### Coding agents and developer tools
+
+For developers building a quote feature, a writing tool or a bot, and for writers who work in these tools.
 
 <details>
 <summary><b>Claude Code</b></summary>
