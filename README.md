@@ -35,7 +35,7 @@ The chat apps take one file, [`quotewise.zip`](https://github.com/quotewise/skil
 
 **Connect the MCP server.** Open [Add custom connector](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Quotewise&connectorUrl=https%3A%2F%2Fmcp.quotewise.io%2F) (prefilled), or go to **Customize > Connectors**, add a custom connector, and enter `https://mcp.quotewise.io/`. The Free plan allows one custom connector.
 
-Under **Authentication**, choose **Sign in when needed**, not the detected **No sign-in**. You start with 25 free credits and no account; when they run out, or when you use collections, Claude asks you to sign in. With **No sign-in**, Claude never offers sign-in, so Quotewise stops working once the credits are spent. Choose **Sign in now** if you already have a Quotewise account: signed-in answers include sources and dates.
+Under **Authentication**, choose **Sign in when needed**, not the detected **No sign-in**. You start with 25 free credits and no account; when they run out, or when you use collections, Claude asks you to sign in. With **No sign-in**, Claude never offers sign-in, so Quotewise stops working once the credits are spent. Choose **Sign in now** if you already have a Quotewise account: signed-in answers include sources and dates. For **OAuth client**, keep the default, **Use Claude's published identity**.
 
 **Install the skill.**
 
