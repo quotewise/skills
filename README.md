@@ -1,6 +1,6 @@
 # Quotewise Agent Skill
 
-[![mcptry](https://mcptry.com/badge/io.github.quotewise/mcp)](https://mcptry.com/servers/io.github.quotewise/mcp)
+[![mcptry](https://mcptry.com/badge/io.github.quotewise/mcp)](https://mcptry.com/servers/io.github.quotewise/mcp) [![Quotewise: Quotes & Quotations MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/io.github.quotewise/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.quotewise/mcp)
 
 One Agent Skill for finding, checking and tracking quotations with [Quotewise](https://quotewise.io). It works with a person in the conversation and as an unattended bot.
 
