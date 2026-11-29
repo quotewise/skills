@@ -117,9 +117,9 @@ lines. It has the search recipe and the fit test for each job.
 **2. Search the writer's own collections first.** Signed in only. Quotes they saved are already
 their taste.
 
-- `quotewise:collection(action="list", page_size=25)` lists them; the favorites collection has
+- `quotewise:collections(action="mine", limit=25)` lists them; the favorites collection has
   `is_default: true`. Read names and slugs; do not print them all.
-- `quotewise:collection_quotes(action="list", collection="<slug>", about="<claim>")` is semantic
+- `quotewise:collections(action="quotes", collection="<slug>", about="<claim>")` is semantic
   search inside one named collection.
 - `collection="all"` searches every collection with `by`, `length`, `language` and the other
   filters, but not `about`.

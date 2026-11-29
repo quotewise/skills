@@ -35,23 +35,23 @@ If a call returns an auth or rate-limit error, tell the user to finish OAuth, se
 | `quotewise:sources` | `name` or `search` | Works |
 | `quotewise:search_proverbs` | `about` and/or `tradition` | Folk / traditional sayings |
 | `quotewise:quote_relations` | `code` | Translations, variants |
-| `quotewise:collection` | `action` | Writes need auth |
-| `quotewise:collection_quotes` | `action` | Writes need auth |
-| `quotewise:report_quote` | `quote_short_codes`, `category` | Moderation |
-| `quotewise:flag_content` | `flag_type`, `reason` | Auth required |
+| `quotewise:collections` | `action` | Read-only; your own collections need sign-in |
+| `quotewise:collection_save` | `action` | Create, update, save a quote; sign-in |
+| `quotewise:collection_remove` | `action` | Remove a quote, delete a collection; sign-in |
+| `quotewise:report_quote` | `category` + `quote_short_codes`, or one of `originator_slug` / `source_id` / `sighting_id` | Moderation; sign-in |
 | `quotewise:propose_edit` | `edit_type`, `quote_ref` | Auth required |
 | `quotewise:status` | — | Health and auth |
 
 ## Collections
 
-Collection calls cost no credits. Writes need sign-in.
+Collection calls cost no credits. Your own collections, and every write, need sign-in.
 
 | Need | Call |
 | --- | --- |
-| List the user's collections | `quotewise:collection(action="list", page_size=25)`; favorites has `is_default: true` |
-| Semantic search inside one collection | `quotewise:collection_quotes(action="list", collection="<slug>", about="<idea>")` |
+| List the user's collections | `quotewise:collections(action="mine", limit=25)`; favorites has `is_default: true` |
+| Semantic search inside one collection | `quotewise:collections(action="quotes", collection="<slug>", about="<idea>")` |
 | Filter across all collections | `collection="all"` with `by`, `length`, `language`…; `about` is not supported there |
-| Save a quote with a private note | `quotewise:collection_quotes(action="add", collection="<slug>", quote="<short_code>", notes="…")` |
+| Save a quote with a private note | `quotewise:collection_save(action="add_quote", collection="<slug>", quote="<short_code>", notes="…")` |
 | Which collections hold a quote | `quotewise:quote(code=..., include=["collections"])` |
 
 Detailed list results carry `notes`, `framing`, `circumstance` and `position`. Detailed search

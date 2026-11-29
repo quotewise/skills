@@ -36,8 +36,8 @@ not say whether there is room for another collection.
 Create collections private. Use the slug the create call returns for later calls.
 
 ```text
-quotewise:collection(action="create", name="Draft: The Authority Paradox",
-                     description="Candidates for the essay, Dec 2026")
+quotewise:collection_save(action="create", collection="Draft: The Authority Paradox",
+                          description="Candidates for the essay, Dec 2026")
 ```
 
 ## One-collection mode
@@ -51,7 +51,7 @@ state. The first word of the note is the status:
 | `used` | Published |
 | (no note) | A favorite saved while browsing; leave it alone |
 
-Updating a note through MCP means `remove` then `add` with the new note. Do that only for quotes
+Updating a note through MCP means `collection_remove(action="remove_quote")` then `collection_save(action="add_quote")` with the new note. Do that only for quotes
 this skill added; never rewrite a note the writer wrote.
 
 ## Note format
@@ -66,8 +66,8 @@ the status word first.
 | `Shelf: …` | `supports: <the claim>` | `supports: checklists beat expertise under stress` |
 
 ```text
-quotewise:collection_quotes(action="add", collection="<slug>", quote="<short_code>",
-                            notes="The Authority Paradox · epigraph · top · raises the trust question")
+quotewise:collection_save(action="add_quote", collection="<slug>", quote="<short_code>",
+                          notes="The Authority Paradox · epigraph · top · raises the trust question")
 ```
 
 `framing` and `circumstance` are shown to readers when a collection is shared. Leave them empty
@@ -77,13 +77,13 @@ unless the writer is building a collection to publish.
 
 Run before showing a shortlist (SKILL.md, writing step 4).
 
-1. Once per session, load the ledger: `quotewise:collection_quotes(action="list",
+1. Once per session, load the ledger: `quotewise:collections(action="quotes",
    collection="<slug>", limit=100, response_format="detailed")`; page while `has_next`. Keep the
    short codes and notes. In one-collection mode the ledger is the entries whose note starts
    `used`.
 2. Drop any candidate whose `short_code` is in the ledger.
 3. The same line can exist in another wording under another code. For each finalist, also run
-   `quotewise:collection_quotes(action="list", collection="<slug>", by="<originator>")` and read
+   `quotewise:collections(action="quotes", collection="<slug>", by="<originator>")` and read
    the results. Tell the writer when they have quoted this person before, and how often.
 
 For a single quote, `quotewise:quote(code=..., include=["collections"])` lists the collections
