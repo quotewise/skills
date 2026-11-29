@@ -300,7 +300,7 @@ A bot that posts on a schedule needs `QUOTEWISE_API_KEY`: anonymous access has n
 | Exact words you remember | `quotewise:quotes_containing` |
 | Who said this? | `quotewise:who_said` |
 | More like this | `quotewise:quotes_like` |
-| Save to a collection | `quotewise:collection` / `quotewise:collection_quotes` |
+| Save to a collection | `quotewise:collection_save` (browse with `quotewise:collections`) |
 
 Every result names the originator, with the source when you are signed in, and links to its page on [quotewise.io](https://quotewise.io). Full tool list: [MCP docs](https://quotewise.io/developers/mcp/).
 

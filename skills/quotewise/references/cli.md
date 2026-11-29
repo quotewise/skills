@@ -23,8 +23,8 @@ Flags change between releases. Run `"$QW" <command> --help` before the first use
 | Step | MCP | CLI |
 |---|---|---|
 | Access | `status` | `auth-status` |
-| List collections | `collection(list)` | `collections-list --fields name,slug,is_default,quote_count` |
-| Semantic search in one collection | `collection_quotes(list, about=)` | `quotes-similar-by-text --text "<claim>" --collection <slug>` |
+| List collections | `collections(mine)` | `collections-list --fields name,slug,is_default,quote_count` |
+| Semantic search in one collection | `collections(quotes, about=)` | `quotes-similar-by-text --text "<claim>" --collection <slug>` |
 | Substring search in one collection | n/a | `collections-quotes-list <slug> --q "<words>"` |
 | Semantic search, corpus | `quotes_about` | `quotes-similar-by-text --text "<claim>"` |
 | By a person | `quotes_by` | `originators-search`, then `originators-quotes <slug>` |
@@ -36,8 +36,8 @@ Flags change between releases. Run `"$QW" <command> --help` before the first use
 | Filtered listing | search filters | `quotes-list --length short --max-chars 280 --originator-slug <slug>` |
 | Full record | `quote` | `quotes-get <short_code>` |
 | Collections holding a quote | `quote(include=["collections"])` | `quotes-collections <short_code>` |
-| Create a collection | `collection(create)` | `collections-create --body-file -` |
-| Save a quote with a note | `collection_quotes(add, notes=)` | `collections-quotes-add <slug> --body-file -` |
+| Create a collection | `collection_save(create)` | `collections-create --body-file -` |
+| Save a quote with a note | `collection_save(add_quote, notes=)` | `collections-quotes-add <slug> --body-file -` |
 | Change a note | remove, then add | `collections-quote-patch` (see its `--help`) |
 
 `quotes-list --q` is substring match, not semantic. Use `quotes-similar-by-text` for meaning.
