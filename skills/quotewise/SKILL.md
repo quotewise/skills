@@ -74,7 +74,7 @@ a key in a file. Do not fill in a missing source or date from memory.
 | Exact or half-remembered words | `quotewise:quotes_containing` |
 | "Who said…?", attribution, misattributed | `quotewise:who_said` |
 | More like this | `quotewise:quotes_like` |
-| Full record for a result | `quotewise:quote` (pass `short_code`) |
+| Full record for a result | `quotewise:quote` with its `short_code` |
 | Random, no topic | `quotewise:quote_random` |
 
 - Search with `concise`. Signed in, when the user needs the source, date or credit, or asks whether
