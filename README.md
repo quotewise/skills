@@ -157,9 +157,10 @@ claude mcp add --transport http quotewise https://mcp.quotewise.io/
 
 **Skill, every project on this computer:**
 
+Download [`quotewise.zip`](https://github.com/quotewise/skills/releases/latest/download/quotewise.zip), then unzip it into `~/.agents/skills/`:
+
 ```bash
-curl -L -o /tmp/quotewise.zip https://github.com/quotewise/skills/releases/latest/download/quotewise.zip
-mkdir -p ~/.agents/skills && unzip -o /tmp/quotewise.zip -d ~/.agents/skills/
+mkdir -p ~/.agents/skills && unzip -o ~/Downloads/quotewise.zip -d ~/.agents/skills/
 ```
 
 For one project only, unzip into `.agents/skills/` at the top of the repository instead. Either way, `.agents/skills/quotewise/SKILL.md` must exist, with `references/` beside it.
@@ -263,7 +264,7 @@ The connection works when your client lists Quotewise tools such as `quotes_abou
 
 1. **Anonymous** — 25 free credits per IP (lifetime) and up to 20 calls a day, no signup. Results carry the quote, originator, year, and link, but no sources, dates, or citations.
 2. **OAuth** — preferred when the client offers it. Complete the client's login prompt (in Claude Code, `/mcp`).
-3. **`QUOTEWISE_API_KEY`** — fallback. Export it in the environment that launches the agent; never commit it. You can add `Authorization: Bearer ${QUOTEWISE_API_KEY}` to *your* MCP config.
+3. **`QUOTEWISE_API_KEY`** — fallback. Export it in the environment that launches the agent; never commit it. You can add `Authorization: Bearer YOUR_API_KEY` to *your* MCP config.
 
 This repo's `.mcp.json` does not send an `Authorization` header, so anonymous access and OAuth keep working.
 
@@ -312,7 +313,6 @@ Install the skill, use it, and open a pull request against `skills/quotewise/` w
 
 ```bash
 claude plugin validate . --strict
-python3 evals/scripts/check_skill_path_mcp.py
 ```
 
 Agent A/B (with-skill vs no-skill) lives in [`evals/`](evals/README.md). On a machine with Claude Code plugin eval enabled:

@@ -11,7 +11,7 @@ Live tool list: [MCP docs](https://quotewise.io/developers/mcp/). This file list
 
 1. **Anonymous** — works with no login: 25 credits per IP (lifetime) and up to 20 calls a day. Most tools cost 1; `who_said`, `quotes_from`, `sources`, and `detailed` calls cost 2. The `metering.quota` field in each response shows what is left. Anonymous results omit source fields (work, dates, citations). `response_format="detailed"`, `quotes_from`, the `from_source` filter, and collection writes return an auth error.
 2. **OAuth** — preferred when the client offers it. Complete the client's login prompt (for example `/mcp` in Claude Code).
-3. **`QUOTEWISE_API_KEY`** — fallback if OAuth is unavailable. Export it in the environment; do not commit it. Adding `Authorization: Bearer ${QUOTEWISE_API_KEY}` to a *user* MCP config is fine. Do not add that header to a shared or committed `.mcp.json` (an empty or missing key disables OAuth in the Claude adapter).
+3. **`QUOTEWISE_API_KEY`** — fallback if OAuth is unavailable. Export it in the environment; do not commit it. Adding `Authorization: Bearer YOUR_API_KEY` to a *user* MCP config is fine. Do not add that header to a shared or committed `.mcp.json` (an empty or missing key disables OAuth in the Claude adapter).
 
 If a call returns an auth or rate-limit error, tell the user to finish OAuth, set `QUOTEWISE_API_KEY`, or see [plans](https://quotewise.io/plans/).
 
