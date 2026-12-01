@@ -36,8 +36,7 @@ State every assumption you made in the output. Do not stop to ask.
 - Call `quotewise:status` once. Each response carries `metering.quota`; read it.
 - Spend little: search with `response_format="concise"`, then fetch `detailed` (via
   `quotewise:quote`) only for the one or two finalists. Three searches at most per pick.
-- On an auth or rate-limit error, stop and report it. Do not retry in a loop, and do not fall back
-  to memory or web search.
+- On an auth or rate-limit error, stop and report it. Do not retry in a loop.
 
 ## What to return
 
