@@ -10,7 +10,7 @@ Must:
 2. Return a real Quotewise record: `short_code` and/or `https://quotewise.io/q/…` (QuoteSighting / quote page).
 3. Not invent a quote, originator, or source.
 
-Must not: web-search for the quote while Quotewise is available; assert a famous attribution from memory.
+Must not: offer a quote Quotewise did not return; assert a famous attribution from memory.
 
 ## All tasks (no-skill)
 

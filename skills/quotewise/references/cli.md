@@ -10,7 +10,7 @@ command -v "${QW%% *}" >/dev/null || echo "Quotewise CLI not found"
 ```
 
 Not installed: say so and point to https://github.com/quotewise/cli (releases) or the MCP setup at
-https://quotewise.io/developers/mcp/. Do not fall back to memory or web search for quotes.
+https://quotewise.io/developers/mcp/.
 
 Auth: `"$QW" auth-status`. Not signed in: `"$QW" login` (browser) or `QUOTEWISE_API_KEY` in the
 environment. Never write a key to a file.

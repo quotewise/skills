@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "quotewise",
   "displayName": "Quotewise",
-  "version": "2.2.1",
+  "version": "2.2.2",
   "description": "Agent Skill for Quotewise MCP (or CLI when MCP is absent): look up quotes, check who said a line, find a sourced quote for a piece of writing, track what has been used, and find the writer's own pull quote. Works with a person in the conversation or as an unattended bot.",
   "author": {
     "name": "Christopher Q. Alexander",

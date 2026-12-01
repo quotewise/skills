@@ -272,7 +272,7 @@ Rate limits and paid plans: [quotewise.io/plans](https://quotewise.io/plans/).
 
 ## What the agent will do
 
-When the user asks for a quote, half-remembers a line, or wants an attribution check, the agent should call Quotewise instead of searching the web.
+When the user asks for a quote, half-remembers a line, or wants an attribution check, the agent calls Quotewise, whose results carry an originator, a source when one is on record and misattribution flags.
 
 Beyond lookup, the skill covers three jobs:
 
