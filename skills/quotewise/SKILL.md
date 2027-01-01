@@ -83,6 +83,8 @@ a key in a file. Do not fill in a missing source or date from memory.
   `confidence` is how closely the text matched, not how certain the attribution is.
 - If `attribution_status` is "misattributed", lead with `correct_attribution` (originator, year,
   and source when present) and say who it is commonly misattributed to.
+- The Quote Vocabulary defines the attribution labels (attributed, disputed, apocryphal, misattributed and
+  others). Link the term when you explain one: https://quotewise.io/vocabulary/
 - Do not assert a famous name from memory (for example, do not treat "be the change you wish to
   see" as settled fact).
 
